@@ -32,6 +32,10 @@ const seriesIcons = [
   '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   '<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/>',
 ];
+// Fotos de giros (Unsplash, licencia libre). Si falta una, la tarjeta queda sin foto.
+const giroFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/giros/*.{jpg,jpeg,png,webp}', { eager: true });
+const giroImg = (name: string) => Object.entries(giroFiles).find(([k]) => k.includes(`/giros/${name}.`))?.[1].default;
+const giroKeys = ['dentistas', 'spas', 'salones', 'farmacias'];
 const sIcon = (k: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${socialIcons[k]}</svg>`;
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? '';
 const supabaseKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
@@ -207,7 +211,16 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
       <p class="lede" data-edit="giros_lede">{t.giros.lede}</p>
     </div>
     <div class="giros">
-      {t.giros.items.map(([h, p]) => <a class="card giro rv" href="#hablemos"><h3>{h}</h3><p>{p}</p><span class="go" aria-hidden="true" set:html={arrow} /></a>)}
+      {t.giros.items.map(([h, p], i) => {
+        const img = giroImg(giroKeys[i]);
+        return (
+          <a class:list={['card', 'giro', 'rv', { 'has-img': !!img }]} href="#hablemos">
+            {img && <Picture class="giro-img" src={img} alt="" formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(max-width: 760px) 92vw, 540px" quality={62} loading="lazy" decoding="async" />}
+            <span class="giro-txt"><h3>{h}</h3><p>{p}</p></span>
+            <span class="go" aria-hidden="true" set:html={arrow} />
+          </a>
+        );
+      })}
     </div>
     <div class="tip rv">
       <Devi react="wave" label={t.devi.guide} phrases={t.giros.phrases} />
