@@ -3,28 +3,72 @@ import { rpc, supabaseReady } from './supabase';
 const lang = (document.body.dataset.lang === 'en' ? 'en' : 'es') as 'es' | 'en';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Efectos de scroll ---------- */
-const lap = document.getElementById('laptop');
-const man = document.getElementById('manifiesto');
-const words = [...document.querySelectorAll<HTMLElement>('#mtext .w')];
+/* ---------- Devi ---------- */
+const devis = [...document.querySelectorAll<HTMLElement>('[data-devi]')];
+devis.forEach((d) => {
+  const phrases: string[] = JSON.parse(d.dataset.phrases || '[]');
+  const bubble = d.querySelector<HTMLElement>('.devi-bubble');
+  let i = 0;
+  let joyT = 0;
+  let talkT = 0;
+  const say = (text?: string, ms = 2600) => {
+    if (!bubble) return;
+    if (text) bubble.textContent = text;
+    d.classList.add('talk');
+    clearTimeout(talkT);
+    talkT = window.setTimeout(() => d.classList.remove('talk'), ms);
+  };
+  const excite = () => {
+    if (!reduce) {
+      d.classList.remove('joy');
+      void d.offsetWidth; // reinicia la animación
+      d.classList.add('joy');
+      clearTimeout(joyT);
+      joyT = window.setTimeout(() => d.classList.remove('joy'), 900);
+    }
+    if (phrases.length) { say(phrases[i % phrases.length]); i++; }
+  };
+  d.querySelector('.devi-btn')?.addEventListener('click', excite);
+  d.querySelector('.devi-btn')?.addEventListener('pointerenter', (e: Event) => { if ((e as PointerEvent).pointerType === 'mouse') excite(); });
+  if (d.classList.contains('devi--hero')) { i = 1; setTimeout(() => say(phrases[0], 3200), 700); }
+});
 
-function onScroll() {
-  const vh = innerHeight;
-  if (!reduce && lap) {
-    const r = lap.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, 1 - (r.top - vh * 0.25) / (vh * 0.75)));
-    lap.style.transform = `rotateX(${(22 * (1 - p)).toFixed(2)}deg) scale(${(0.86 + 0.14 * p).toFixed(3)})`;
-  }
-  if (man) {
-    const m = man.getBoundingClientRect();
-    const prog = reduce ? 1 : Math.min(1, Math.max(0, (-m.top + vh * 0.15) / (m.height - vh * 1.1)));
-    const n = Math.round(prog * words.length);
-    words.forEach((w, i) => w.classList.toggle('on', i < n));
-  }
+// Devi del hero voltea a ver el botón de red social que tiene el mouse o el foco.
+const heroDevi = document.querySelector<HTMLElement>('.devi--hero');
+if (heroDevi) {
+  const look = (target: Element | null) => {
+    if (!target) { heroDevi.style.removeProperty('--ex'); heroDevi.style.removeProperty('--ey'); heroDevi.querySelector<HTMLElement>('.devi-look')!.style.rotate = ''; return; }
+    const a = heroDevi.getBoundingClientRect();
+    const b = target.getBoundingClientRect();
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+    const dy = b.top + b.height / 2 - (a.top + a.height * 0.3);
+    const len = Math.hypot(dx, dy) || 1;
+    const k = a.width / 277; // los ojos se mueven unos pixeles dentro de la pantalla
+    heroDevi.style.setProperty('--ex', `${((dx / len) * 9 * k).toFixed(1)}px`);
+    heroDevi.style.setProperty('--ey', `${((dy / len) * 5 * k).toFixed(1)}px`);
+    heroDevi.querySelector<HTMLElement>('.devi-look')!.style.rotate = reduce ? '' : `${((dx / len) * 5).toFixed(1)}deg`;
+  };
+  document.querySelectorAll('#hero-social a').forEach((a) => {
+    a.addEventListener('pointerenter', () => look(a));
+    a.addEventListener('focus', () => look(a));
+    a.addEventListener('pointerleave', () => look(null));
+    a.addEventListener('blur', () => look(null));
+  });
 }
-addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', onScroll);
-onScroll();
+
+// Devi guía: entra con rebote al llegar a su sección.
+if (!reduce && 'IntersectionObserver' in window) {
+  const dio = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const d = e.target as HTMLElement;
+    d.classList.remove('pre');
+    d.classList.add('enter');
+    dio.unobserve(d);
+  }), { threshold: 0.6 });
+  devis.filter((d) => d.classList.contains('devi--guide')).forEach((d) => {
+    if (d.getBoundingClientRect().top > innerHeight * 0.9) { d.classList.add('pre'); dio.observe(d); }
+  });
+}
 
 /* ---------- Menú móvil ---------- */
 const burger = document.getElementById('burger') as HTMLButtonElement | null;
@@ -104,15 +148,11 @@ if (supabaseReady) {
       document.querySelectorAll<HTMLElement>(`[data-edit="${key}"]`).forEach((el) => { if (value) el.textContent = value; });
     });
     if (c.email) document.querySelectorAll<HTMLAnchorElement>('[data-edit-email]').forEach((a) => { a.href = `mailto:${c.email}`; a.textContent = c.email!; });
-    const box = document.getElementById('socials');
-    if (box && c.socials) {
-      Object.entries(c.socials).forEach(([name, url]) => {
-        if (!/^https:\/\//.test(url)) return;
-        const a = document.createElement('a');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = name;
-        box.appendChild(a);
-      });
-    }
+    // Redes: si se configuran en /admin, reemplazan los enlaces por defecto.
+    Object.entries(c.socials ?? {}).forEach(([name, url]) => {
+      if (!/^https:\/\//.test(url)) return;
+      document.querySelectorAll<HTMLAnchorElement>(`a[data-social="${name}"]`).forEach((a) => { a.href = url; });
+    });
   }).catch(() => {});
 }
 

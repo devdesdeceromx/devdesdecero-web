@@ -1,0 +1,28 @@
+---
+// Devi, la mascota. Usa las capas recortadas del banner oficial (cuerpo, brazo y ojos)
+// para animarlo solo con CSS: brinca, saluda, parpadea y voltea.
+interface Props {
+  variant?: 'hero' | 'guide';
+  react?: 'nod' | 'cheer' | 'wave';
+  label: string;
+  phrases?: string[];
+  eager?: boolean;
+  class?: string;
+}
+const { variant = 'guide', react = 'nod', label, phrases = [], eager = false, class: cls } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const src = (n: string) => `${base}img/devi/devi-${n}.webp`;
+---
+<div class:list={['devi', `devi--${variant}`, cls]} data-devi data-react={react} data-phrases={JSON.stringify(phrases)}>
+ <button type="button" class="devi-btn" aria-label={label}>
+  <span class="devi-fig" aria-hidden="true">
+    <span class="devi-look">
+      <img class="devi-body" src={src('body')} alt="" width="277" height="400" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+      <img class="devi-eyes" src={src('eyes')} alt="" width="277" height="400" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img class="devi-arm" src={src('arm')} alt="" width="277" height="400" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </span>
+  </span>
+  <span class="devi-shadow" aria-hidden="true"></span>
+ </button>
+  {phrases.length > 0 && <span class="devi-bubble" aria-live="polite">{phrases[0]}</span>}
+</div>

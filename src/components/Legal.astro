@@ -1,6 +1,6 @@
 ---
 import '@fontsource-variable/inter';
-import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/archivo';
 import '../styles/global.css';
 import Seo from './Seo.astro';
 import { strings, type Lang } from '../i18n/strings';
@@ -23,8 +23,9 @@ const year = new Date().getFullYear();
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{title} · DevDesdeCero</title>
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#F3F5F9" />
   <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
   <Seo />
 </head>
 <body>
@@ -32,8 +33,7 @@ const year = new Date().getFullYear();
 <nav class="nav legal-nav" aria-label={t.nav.main}>
   <div class="in">
     <a class="brand" href={home} aria-label={t.nav.home}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0a66ff"/><stop offset=".55" stop-color="#7b5cff"/><stop offset="1" stop-color="#ff5c8a"/></linearGradient></defs><ellipse cx="12" cy="12" rx="7.5" ry="10" fill="none" stroke="url(#lg)" stroke-width="3"/></svg>
-      DevDesdeCero
+      <img class="av" src={`${base}img/avatar-96.webp`} alt="" width="32" height="32" /><img class="wm" src={`${base}img/wordmark.webp`} alt="" width="925" height="92" />
     </a>
     <div class="nav-r">
       <a class="lang" href={alt} hreflang={other} lang={other} aria-label={t.nav.lang}><span class:list={[{ on: lang === 'es' }]}>ES</span><span class:list={[{ on: lang === 'en' }]}>EN</span></a>
