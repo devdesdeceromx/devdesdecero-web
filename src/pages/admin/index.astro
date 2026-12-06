@@ -14,7 +14,7 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 const pick = (lang: 'es' | 'en') => {
   const t = strings[lang];
   return {
-    hero_sub: t.hero.sub,
+    hero_sub: t.hero.tagline,
     details_lede: t.details.lede,
     pide_lede: t.pide.lede,
     radio_lede: t.radio.lede,
@@ -24,7 +24,7 @@ const pick = (lang: 'es' | 'en') => {
   };
 };
 const labels: Record<string, string> = {
-  hero_sub: 'Portada · subtítulo',
+  hero_sub: 'Portada · lema',
   details_lede: 'Detalles · introducción',
   pide_lede: 'PideProgreso · descripción',
   radio_lede: 'Radio Emmanuel · descripción',
