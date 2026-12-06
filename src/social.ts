@@ -1,10 +1,9 @@
 // Redes oficiales. Si cambian, también se pueden sobrescribir desde /admin (Ajustes del sitio).
-// PENDIENTE confirmar: usuario de TikTok e Instagram (se asumió @devdesdeceromx).
 export const socials = [
   { key: 'YouTube', handle: '@DevDesdeCeroMx', url: 'https://www.youtube.com/@DevDesdeCeroMx' },
   { key: 'TikTok', handle: '@devdesdeceromx', url: 'https://www.tiktok.com/@devdesdeceromx' },
   { key: 'Instagram', handle: '@devdesdeceromx', url: 'https://www.instagram.com/devdesdeceromx' },
-  { key: 'Facebook', handle: '@devdesdeceromx', url: 'https://www.facebook.com/devdesdeceromx' },
+  { key: 'Facebook', handle: 'Dev Desde Cero', url: 'https://www.facebook.com/profile.php?id=61597083037819' },
 ] as const;
 
 // PENDIENTE: enlaces a la lista de reproducción de cada serie. Mientras tanto apuntan al canal.
