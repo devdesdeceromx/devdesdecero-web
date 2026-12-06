@@ -120,7 +120,7 @@ const en: Strings = {
   nav: { main: 'Main', home: 'DevDesdeCero home', series: 'Series', approach: 'Approach', work: 'Work', services: 'Services', process: 'Process', talk: "Let's talk", open: 'Open menu', close: 'Close menu', skip: 'Skip to content', lang: 'Cambiar idioma a español' },
   hero: {
     tagline: 'Tech and cybersecurity made simple',
-    tagline2: 'Tech made simple, desde México',
+    tagline2: 'Tech made simple, from Mexico',
     tags: ['Security', 'Internet', 'Computing'],
     follow: 'Follow me on',
     web: 'Own a business? I also design and build websites.',
@@ -131,18 +131,18 @@ const en: Strings = {
     hero: 'Devi, the DevDesdeCero mascot. Tap to say hi.',
     guide: 'Devi. Tap for a tip.',
     tip: "Devi's tip",
-    phrases: ["Hi! I'm Devi", 'Shall we learn something today?', 'Tech made simple, desde México', 'One video a day is enough'],
+    phrases: ["Hi! I'm Devi", 'Shall we learn something today?', 'Tech made simple, from Mexico', 'One video a day is enough'],
   },
   series: {
     h: ['Series to learn', 'at your own pace.'],
     lede: 'Short, clear videos with no jargon. Pick where to start. Videos are in Spanish.',
     watch: 'Watch the series',
     items: [
-      { tag: 'Python', title: 'Programación desde cero', desc: 'Programming from zero: your first Python programs, step by step, even if you have never coded.' },
-      { tag: 'History', title: 'Historias de la tecnología', desc: 'Tech stories: how computers, the internet and the apps you use every day came to be.' },
-      { tag: 'Security', title: 'Ciberseguridad para todos', desc: 'Cybersecurity for everyone: passwords, scams and privacy, explained without the jargon.' },
+      { tag: 'Python', title: 'Programming from Zero', desc: 'Your first Python programs, step by step, even if you have never coded.' },
+      { tag: 'History', title: 'Stories of Technology', desc: 'How computers, the internet and the apps you use every day came to be.' },
+      { tag: 'Security', title: 'Cybersecurity for Everyone', desc: 'Passwords, scams and privacy, explained without the jargon.' },
     ],
-    tip: 'Never coded before? Start with Programación desde cero. One video at a time is enough.',
+    tip: 'Never coded before? Start with Programming from Zero. One video at a time is enough.',
     phrases: ['I love that series!', 'Start with the first video'],
   },
   details: {
