@@ -88,8 +88,14 @@ const ring = document.getElementById('ring');
 if (!reduce && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
-    e.target.classList.remove('pre');
-    if (ring && e.target.contains(ring)) ring.classList.add('go');
+    const el = e.target as HTMLElement;
+    // Escalonado corto entre hermanos que entran juntos (70 ms, máximo 280 ms).
+    const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains('rv')) : [];
+    el.style.setProperty('--d', `${Math.min(Math.max(sibs.indexOf(el), 0) * 70, 280)}ms`);
+    el.classList.add('reveal');
+    el.classList.remove('pre');
+    el.addEventListener('transitionend', () => { el.classList.remove('reveal'); el.style.removeProperty('--d'); }, { once: true });
+    if (ring && el.contains(ring)) ring.classList.add('go');
     io.unobserve(e.target);
   }), { threshold: 0.15 });
   document.querySelectorAll('.rv').forEach((el) => {

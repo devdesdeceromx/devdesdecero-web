@@ -11,6 +11,8 @@ const es = {
     tagline2: 'Tech made simple, desde México',
     tags: ['Seguridad', 'Internet', 'Computación'],
     follow: 'Sígueme en',
+    ctaLearn: 'Ver las series',
+    ctaWeb: 'Quiero mi sitio web',
     web: '¿Tienes un negocio? También diseño y desarrollo sitios web.',
     webCta: 'Ver servicios',
     shot: 'Página de inicio de Radio Emmanuel',
@@ -22,7 +24,7 @@ const es = {
     phrases: ['¡Hola! Soy Devi', '¿Aprendemos algo hoy?', 'Tech made simple, desde México', 'Un video al día y listo'],
   },
   series: {
-    h: ['Series para aprender', 'a tu ritmo.'],
+    h: ['Series cortas,', 'a tu ritmo.'],
     lede: 'Videos cortos y claros, sin tecnicismos. Elige por dónde empezar.',
     watch: 'Ver la serie',
     items: [
@@ -34,13 +36,13 @@ const es = {
     phrases: ['¡Esa serie me encanta!', 'Empieza por el primer video'],
   },
   details: {
-    h: ['¿Tienes un negocio?', 'También hago tu sitio web.'],
+    h: ['¿Tienes un negocio?', 'Hago tu sitio web.'],
     lede: 'Lo que no se ve también importa: velocidad, accesibilidad y buen posicionamiento desde el primer día.',
     perf: ['Rendimiento', 'Meta de calificación en Google Lighthouse para cada sitio que entrego.', 'Calificación 100'],
     mobile: ['Primero el celular', 'La mayoría de tus clientes te verán en su teléfono. Ahí empieza el diseño.'],
-    seo: ['Te encuentran', 'SEO técnico incluido.', 'Tu negocio, primero en Google', 'Estructura, velocidad y contenido pensados para buscadores.'],
+    seo: ['Te encuentran', 'SEO técnico incluido.', 'Tu negocio · Horarios, ubicación y citas', 'Estructura, velocidad y contenido pensados para buscadores.', 'tunegocio.com'],
     edit: ['Tú tienes el control', 'Editas textos e imágenes sin depender de nadie.', 'Nuevo horario'],
-    honest: ['Sin promesas vacías', 'Fechas realistas acordadas contigo y avances que puedes ver en cada etapa.'],
+    honest: ['Trato directo', 'Hablas conmigo, no con un intermediario. Fechas realistas acordadas contigo y avances que ves en cada etapa.'],
     tip: 'Un sitio claro y rápido en el celular le da confianza a tus clientes desde el primer vistazo.',
     phrases: ['¡Rápido y claro!', 'Primero el celular'],
   },
@@ -70,11 +72,11 @@ const es = {
   services: {
     h: '¿Cuál es para ti?',
     lede: 'Tres paquetes con alcance claro. El precio lo platicamos según lo que necesitas.',
-    price: 'Precio según tu proyecto', choose: 'Elegir', recommended: 'Recomendado',
+    price: 'Precio según tu proyecto', choose: 'Me interesa', recommended: 'Recomendado',
     plans: [
-      { name: 'Esencial', items: [['Landing page', 'Una página larga a medida'], ['Fecha acordada', 'Según tu proyecto'], ['WhatsApp y formulario', 'Para recibir contactos']] },
-      { name: 'Profesional', items: [['4 a 6 páginas', 'Inicio, servicios, nosotros y más'], ['Revisiones', 'En cada etapa'], ['Contenido editable', 'Tú actualizas tu sitio']] },
-      { name: 'A medida', items: [['Tienda, reservas, streaming', 'Funciones especiales'], ['Plan por etapas', 'Según el alcance'], ['Soporte continuo', 'Mantenimiento mensual']] },
+      { name: 'Esencial', desc: 'Para empezar a tener presencia en internet.', items: [['Landing page', 'Una página larga a medida'], ['Fecha acordada', 'Según tu proyecto'], ['WhatsApp y formulario', 'Para recibir contactos']] },
+      { name: 'Profesional', desc: 'Para negocios que quieren mostrar todo lo que ofrecen.', items: [['4 a 6 páginas', 'Inicio, servicios, nosotros y más'], ['Revisiones', 'En cada etapa'], ['Contenido editable', 'Tú actualizas tu sitio']] },
+      { name: 'A medida', desc: 'Para funciones especiales que tu negocio necesita.', items: [['Tienda, reservas, streaming', 'Funciones especiales'], ['Plan por etapas', 'Según el alcance'], ['Soporte continuo', 'Mantenimiento mensual']] },
     ],
   },
   process: {
@@ -86,7 +88,7 @@ const es = {
       ['Lanzar', 'Desarrollo, pruebas, dominio y publicación. Te enseño a editarlo.'],
     ],
   },
-  final: { h: ['Tu próximo sitio', 'empieza aquí.'], lede: 'Cuéntame tu idea en dos minutos. La primera plática es para entenderte: sin compromiso y sin tecnicismos.', phrases: ['¡Te leo pronto!', 'Sin tecnicismos, lo prometo'] },
+  final: { h: ['Tu próximo sitio', 'empieza aquí.'], lede: 'Cuéntame tu idea en dos minutos. La primera plática es para entenderte: sin compromiso y sin tecnicismos.', phrases: ['¡Te leo pronto!', 'Sin tecnicismos, lo prometo'], mail: '¿Prefieres correo? Escríbeme a' },
   form: {
     need: '¿Qué necesitas?',
     types: [['Landing page', 'Landing page'], ['Sitio completo', 'Sitio completo'], ['A medida', 'Tienda o a medida'], ['Rediseño', 'Rediseño'], ['No sé', 'Aún no sé']],
@@ -123,6 +125,8 @@ const en: Strings = {
     tagline2: 'Tech made simple, from Mexico',
     tags: ['Security', 'Internet', 'Computing'],
     follow: 'Follow me on',
+    ctaLearn: 'Watch the series',
+    ctaWeb: 'I want a website',
     web: 'Own a business? I also design and build websites.',
     webCta: 'See services',
     shot: 'Radio Emmanuel home page',
@@ -134,7 +138,7 @@ const en: Strings = {
     phrases: ["Hi! I'm Devi", 'Shall we learn something today?', 'Tech made simple, from Mexico', 'One video a day is enough'],
   },
   series: {
-    h: ['Series to learn', 'at your own pace.'],
+    h: ['Short series,', 'at your own pace.'],
     lede: 'Short, clear videos with no jargon. Pick where to start. Videos are in Spanish.',
     watch: 'Watch the series',
     items: [
@@ -146,13 +150,13 @@ const en: Strings = {
     phrases: ['I love that series!', 'Start with the first video'],
   },
   details: {
-    h: ['Own a business?', 'I also build your website.'],
+    h: ['Own a business?', 'I build your website.'],
     lede: "What you can't see matters too: speed, accessibility and search visibility from day one.",
     perf: ['Performance', 'The Google Lighthouse score I aim for on every site I deliver.', 'Score 100'],
     mobile: ['Mobile first', "Most of your clients will see you on their phone. That's where the design starts."],
-    seo: ['Get found', 'Technical SEO included.', 'Your business, first on Google', 'Structure, speed and content built for search engines.'],
+    seo: ['Get found', 'Technical SEO included.', 'Your business · Hours, location and booking', 'Structure, speed and content built for search engines.', 'yourbusiness.com'],
     edit: ["You're in control", 'Edit text and images without depending on anyone.', 'New hours'],
-    honest: ['No empty promises', 'Realistic dates agreed with you, and progress you can see at every stage.'],
+    honest: ['Direct contact', 'You talk to me, not a middleman. Realistic dates agreed with you, and progress you can see at every stage.'],
     tip: 'A clear site that loads fast on a phone earns your clients\' trust at first glance.',
     phrases: ['Fast and clear!', 'Mobile first'],
   },
@@ -182,11 +186,11 @@ const en: Strings = {
   services: {
     h: 'Which one is for you?',
     lede: 'Three packages with clear scope. We talk pricing based on what you need.',
-    price: 'Priced for your project', choose: 'Choose', recommended: 'Recommended',
+    price: 'Priced for your project', choose: "I'm interested", recommended: 'Recommended',
     plans: [
-      { name: 'Essential', items: [['Landing page', 'One custom long-scroll page'], ['Agreed date', 'Based on your project'], ['WhatsApp and contact form', 'To receive leads']] },
-      { name: 'Professional', items: [['4 to 6 pages', 'Home, services, about and more'], ['Reviews', 'At every stage'], ['Editable content', 'You update your site']] },
-      { name: 'Custom', items: [['Store, bookings, streaming', 'Special features'], ['Staged plan', 'Based on scope'], ['Ongoing support', 'Monthly maintenance']] },
+      { name: 'Essential', desc: 'To get your business online.', items: [['Landing page', 'One custom long-scroll page'], ['Agreed date', 'Based on your project'], ['WhatsApp and contact form', 'To receive leads']] },
+      { name: 'Professional', desc: 'For businesses ready to show everything they offer.', items: [['4 to 6 pages', 'Home, services, about and more'], ['Reviews', 'At every stage'], ['Editable content', 'You update your site']] },
+      { name: 'Custom', desc: 'For the special features your business needs.', items: [['Store, bookings, streaming', 'Special features'], ['Staged plan', 'Based on scope'], ['Ongoing support', 'Monthly maintenance']] },
     ],
   },
   process: {
@@ -198,7 +202,7 @@ const en: Strings = {
       ['Launch', "Development, testing, domain and launch. I'll show you how to edit it."],
     ],
   },
-  final: { h: ['Your next website', 'starts here.'], lede: 'Tell me your idea in two minutes. Our first chat is about understanding you: no pressure, no jargon.', phrases: ['Talk soon!', 'No jargon, I promise'] },
+  final: { h: ['Your next website', 'starts here.'], lede: 'Tell me your idea in two minutes. Our first chat is about understanding you: no pressure, no jargon.', phrases: ['Talk soon!', 'No jargon, I promise'], mail: 'Prefer email? Write to' },
   form: {
     need: 'What do you need?',
     types: [['Landing page', 'Landing page'], ['Sitio completo', 'Full website'], ['A medida', 'Store or custom'], ['Rediseño', 'Redesign'], ['No sé', 'Not sure yet']],
