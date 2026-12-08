@@ -24,7 +24,7 @@ const es = {
     phrases: ['¡Hola! Soy Devi', '¿Aprendemos algo hoy?', 'Tech made simple, desde México', 'Un video al día y listo'],
   },
   series: {
-    h: ['Series para aprender', 'a tu ritmo.'],
+    h: ['Series cortas,', 'a tu ritmo.'],
     lede: 'Videos cortos y claros, sin tecnicismos. Elige por dónde empezar.',
     watch: 'Ver la serie',
     items: [
@@ -36,7 +36,7 @@ const es = {
     phrases: ['¡Esa serie me encanta!', 'Empieza por el primer video'],
   },
   details: {
-    h: ['¿Tienes un negocio?', 'También hago tu sitio web.'],
+    h: ['¿Tienes un negocio?', 'Hago tu sitio web.'],
     lede: 'Lo que no se ve también importa: velocidad, accesibilidad y buen posicionamiento desde el primer día.',
     perf: ['Rendimiento', 'Meta de calificación en Google Lighthouse para cada sitio que entrego.', 'Calificación 100'],
     mobile: ['Primero el celular', 'La mayoría de tus clientes te verán en su teléfono. Ahí empieza el diseño.'],
@@ -138,7 +138,7 @@ const en: Strings = {
     phrases: ["Hi! I'm Devi", 'Shall we learn something today?', 'Tech made simple, from Mexico', 'One video a day is enough'],
   },
   series: {
-    h: ['Series to learn', 'at your own pace.'],
+    h: ['Short series,', 'at your own pace.'],
     lede: 'Short, clear videos with no jargon. Pick where to start. Videos are in Spanish.',
     watch: 'Watch the series',
     items: [
@@ -150,7 +150,7 @@ const en: Strings = {
     phrases: ['I love that series!', 'Start with the first video'],
   },
   details: {
-    h: ['Own a business?', 'I also build your website.'],
+    h: ['Own a business?', 'I build your website.'],
     lede: "What you can't see matters too: speed, accessibility and search visibility from day one.",
     perf: ['Performance', 'The Google Lighthouse score I aim for on every site I deliver.', 'Score 100'],
     mobile: ['Mobile first', "Most of your clients will see you on their phone. That's where the design starts."],
